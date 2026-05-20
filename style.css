@@ -1,0 +1,234 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    background-color: #f4f4f4;
+    color: #333;
+    font-size: 16px;
+}
+
+header {
+    background: linear-gradient(135deg, #35096b, #6a3bbd);
+    color: #fff;
+    padding: 20px;
+    text-align: center;
+}
+header h1 {
+    font-size: clamp(1.5rem, 5vw, 2.5rem);
+    transition: transform 0.3s ease;
+}
+header h1:hover {
+    transform: scale(1.03);
+}
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(181, 193, 251, 0.9);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+nav ul {
+    padding: 10px;
+    text-align: center;
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+nav a {
+    color: #333;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    padding: 8px 12px;
+    display: inline-block;
+    font-size: clamp(0.9rem, 2vw, 1rem);
+}
+nav a:hover {
+    color: #35096b;
+    background-color: rgba(53, 9, 107, 0.1);
+    border-radius: 3px;
+}
+
+main {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+article,
+aside {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    min-width: 0;
+}
+article {
+    flex: 3;
+}
+aside {
+    flex: 1;
+    min-width: 250px;
+}
+
+article:hover,
+aside:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+article h1,
+article h2,
+article h3 {
+    font-size: clamp(1.3rem, 4vw, 2rem);
+    margin-bottom: 15px;
+    color: #101010;
+}
+article p {
+    margin-bottom: 15px;
+    text-align: justify;
+    font-size: clamp(0.9rem, 2vw, 1rem);
+}
+article section {
+    margin-bottom: 20px;
+}
+article img {
+    width: 100%;
+    height: auto;
+    margin: 0 auto 15px;
+    display: block;
+    border-radius: 5px;
+}
+aside img {
+    width: 100%;
+    height: auto;
+    border-radius: 5px;
+    margin: 0 auto 15px;
+    display: block;
+}
+aside h2 {
+    text-align: center;
+    margin-bottom: 15px;
+    font-size: clamp(1.1rem, 3vw, 1.5rem);
+    color: #0a090b;
+}
+aside ul {
+    list-style-position: inside;
+    margin-bottom: 15px;
+    padding-left: 10px;
+}
+aside li {
+    margin-bottom: 8px;
+    line-height: 1.5;
+    font-size: 0.95rem;
+}
+aside p {
+    margin-bottom: 15px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+
+footer {
+    background-color: #35096b;
+    color: #fff;
+    text-align: center;
+    padding: 15px 20px;
+    margin-top: 20px;
+    font-size: clamp(0.85rem, 2vw, 1rem);
+}
+footer a {
+    color: white;
+    text-decoration: none;
+    display: block;
+    margin: 4px 0;
+}
+footer a:hover {
+    color: #b5c1fb;
+}
+
+
+@media (max-width: 1024px) {
+    main {
+        gap: 15px;
+        padding: 15px;
+    }
+    article,
+    aside {
+        padding: 15px;
+    }
+}
+@media (max-width: 768px) {
+    main {
+        flex-direction: column;
+        padding: 10px;
+        gap: 15px;
+    }
+    article {
+        flex: 1;
+        padding: 15px;
+    }
+    aside {
+        flex: 1;
+        max-width: 100%;
+        min-width: auto;
+    }
+    nav ul {
+        flex-wrap: wrap;
+        gap: 5px;
+        padding: 8px;
+    }
+    nav a {
+        padding: 6px 10px;
+        font-size: 0.9rem;
+    }
+    header {
+        padding: 15px;
+    }
+    header h1 {
+        font-size: 1.5rem;
+    }
+}
+@media (max-width: 480px) {
+    body {
+        font-size: 14px;
+    }
+    main {
+        padding: 8px;
+        gap: 10px;
+    }
+    article,
+    aside {
+        padding: 12px;
+        border-radius: 3px;
+    }
+    nav ul {
+        gap: 3px;
+        padding: 5px;
+    }
+    nav a {
+        padding: 5px 8px;
+        font-size: 0.85rem;
+    }
+    header {
+        padding: 12px;
+    }
+    footer {
+        padding: 10px;
+    }
+}

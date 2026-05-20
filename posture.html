@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PostureFit – Pengukur Postur Tubuh Ideal</title>
+  <meta name="description" content="Aplikasi pengukur postur tubuh ideal berbasis AI. Analisis BMI, proporsi tubuh, dan postur secara real-time menggunakan kamera." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="posture.css" />
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand">
+      <div class="nav-logo">
+        <svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="8" r="5" fill="url(#lg1)"/><path d="M18 15c-5 0-9 3-9 7v2h18v-2c0-4-4-7-9-7z" fill="url(#lg1)"/><path d="M18 24v8M14 28l4 4 4-4" stroke="url(#lg2)" stroke-width="2" stroke-linecap="round"/><defs><linearGradient id="lg1" x1="9" y1="3" x2="27" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#60a5fa"/></linearGradient><linearGradient id="lg2" x1="14" y1="24" x2="22" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#60a5fa"/></linearGradient></defs></svg>
+      </div>
+      <span class="nav-title">PostureFit</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#hero" class="nav-link active" data-section="hero">Beranda</a></li>
+      <li><a href="#bmi" class="nav-link" data-section="bmi">BMI</a></li>
+      <li><a href="#proportion" class="nav-link" data-section="proportion">Proporsi</a></li>
+      <li><a href="#camera" class="nav-link" data-section="camera">Kamera</a></li>
+      <li><a href="#tips" class="nav-link" data-section="tips">Tips</a></li>
+    </ul>
+    <button class="nav-burger" id="navBurger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="#hero" class="mobile-link">Beranda</a></li>
+      <li><a href="#bmi" class="mobile-link">BMI</a></li>
+      <li><a href="#proportion" class="mobile-link">Proporsi</a></li>
+      <li><a href="#camera" class="mobile-link">Kamera</a></li>
+      <li><a href="#tips" class="mobile-link">Tips</a></li>
+    </ul>
+  </div>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <div class="orb orb1"></div>
+      <div class="orb orb2"></div>
+      <div class="orb orb3"></div>
+      <div class="grid-overlay"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Berbasis AI · Analisis Real-time
+      </div>
+      <h1 class="hero-title">
+        Ukur &amp; Perbaiki<br />
+        <span class="gradient-text">Postur Tubuhmu</span>
+      </h1>
+      <p class="hero-desc">
+        Analisis postur tubuh secara ilmiah menggunakan teknologi pose estimation AI.
+        Dapatkan skor, insight, dan rekomendasi personal untuk tubuh yang lebih sehat.
+      </p>
+      <div class="hero-actions">
+        <a href="#bmi" class="btn btn-primary">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          Mulai Analisis
+        </a>
+        <a href="#camera" class="btn btn-ghost">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+          Analisis Kamera
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-value">4+</div>
+          <div class="stat-label">Metode Analisis</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <div class="stat-value">AI</div>
+          <div class="stat-label">Pose Detection</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <div class="stat-value">100%</div>
+          <div class="stat-label">Privasi Terjaga</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="body-silhouette" id="heroSilhouette">
+        <svg class="silhouette-svg" viewBox="0 0 200 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Head -->
+          <circle cx="100" cy="45" r="30" fill="url(#bodyGrad)" opacity="0.9"/>
+          <!-- Neck -->
+          <rect x="91" y="72" width="18" height="18" rx="4" fill="url(#bodyGrad)" opacity="0.85"/>
+          <!-- Torso -->
+          <path d="M65 90 Q55 110 58 150 L75 210 L125 210 L142 150 Q145 110 135 90 Q118 82 100 82 Q82 82 65 90Z" fill="url(#bodyGrad)" opacity="0.85"/>
+          <!-- Left arm -->
+          <path d="M65 95 Q45 120 40 165 Q38 175 45 178 Q52 181 55 172 Q60 145 72 120Z" fill="url(#bodyGrad)" opacity="0.8"/>
+          <!-- Right arm -->
+          <path d="M135 95 Q155 120 160 165 Q162 175 155 178 Q148 181 145 172 Q140 145 128 120Z" fill="url(#bodyGrad)" opacity="0.8"/>
+          <!-- Left hand -->
+          <ellipse cx="44" cy="183" rx="9" ry="11" fill="url(#bodyGrad)" opacity="0.75"/>
+          <!-- Right hand -->
+          <ellipse cx="156" cy="183" rx="9" ry="11" fill="url(#bodyGrad)" opacity="0.75"/>
+          <!-- Hips/Pelvis -->
+          <path d="M70 205 Q60 215 58 240 L142 240 Q140 215 130 205 Z" fill="url(#bodyGrad)" opacity="0.8"/>
+          <!-- Left leg -->
+          <path d="M72 238 Q65 280 63 320 Q62 340 70 342 Q78 344 80 325 Q82 290 85 250Z" fill="url(#bodyGrad)" opacity="0.8"/>
+          <!-- Right leg -->
+          <path d="M128 238 Q135 280 137 320 Q138 340 130 342 Q122 344 120 325 Q118 290 115 250Z" fill="url(#bodyGrad)" opacity="0.8"/>
+          <!-- Left foot -->
+          <ellipse cx="67" cy="346" rx="14" ry="9" fill="url(#bodyGrad)" opacity="0.75"/>
+          <!-- Right foot -->
+          <ellipse cx="133" cy="346" rx="14" ry="9" fill="url(#bodyGrad)" opacity="0.75"/>
+          <!-- Spine line -->
+          <line x1="100" y1="90" x2="100" y2="210" stroke="rgba(167,139,250,0.6)" stroke-width="2" stroke-dasharray="6 4"/>
+          <!-- Shoulder line -->
+          <line x1="65" y1="92" x2="135" y2="92" stroke="rgba(96,165,250,0.5)" stroke-width="1.5"/>
+          <!-- Hip line -->
+          <line x1="68" y1="210" x2="132" y2="210" stroke="rgba(96,165,250,0.5)" stroke-width="1.5"/>
+          <defs>
+            <linearGradient id="bodyGrad" x1="50" y1="0" x2="150" y2="400" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#a78bfa"/>
+              <stop offset="50%" stop-color="#818cf8"/>
+              <stop offset="100%" stop-color="#60a5fa"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <!-- Floating badges on silhouette -->
+        <div class="badge-point bp-shoulder">
+          <span class="bp-dot"></span>
+          <span class="bp-label">Bahu</span>
+        </div>
+        <div class="badge-point bp-spine">
+          <span class="bp-dot"></span>
+          <span class="bp-label">Tulang Belakang</span>
+        </div>
+        <div class="badge-point bp-hip">
+          <span class="bp-dot"></span>
+          <span class="bp-label">Pinggul</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== BMI SECTION ========== -->
+  <section class="section" id="bmi">
+    <div class="section-header">
+      <div class="section-badge">Langkah 1</div>
+      <h2 class="section-title">Kalkulator BMI <span class="gradient-text">& Berat Ideal</span></h2>
+      <p class="section-desc">Masukkan data tubuhmu untuk mengetahui Indeks Massa Tubuh dan berat badan ideal.</p>
+    </div>
+    <div class="bmi-grid">
+      <!-- Input Card -->
+      <div class="card bmi-input-card">
+        <div class="card-header">
+          <div class="card-icon icon-blue">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+          </div>
+          <h3>Data Diri</h3>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Jenis Kelamin</label>
+          <div class="gender-toggle">
+            <button class="gender-btn active" id="genderMale" data-gender="male">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M8 16a4 4 0 0 1 8 0v2H8z"/></svg>
+              Laki-laki
+            </button>
+            <button class="gender-btn" id="genderFemale" data-gender="female">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M8 16a4 4 0 0 1 8 0v2H8z"/></svg>
+              Perempuan
+            </button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="inputAge">Usia <span class="form-unit">tahun</span></label>
+          <div class="input-slider-wrap">
+            <input type="number" id="inputAge" class="form-input" value="22" min="10" max="80" />
+            <input type="range" id="sliderAge" class="slider" value="22" min="10" max="80" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="inputHeight">Tinggi Badan <span class="form-unit">cm</span></label>
+          <div class="input-slider-wrap">
+            <input type="number" id="inputHeight" class="form-input" value="170" min="100" max="230" />
+            <input type="range" id="sliderHeight" class="slider" value="170" min="100" max="230" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="inputWeight">Berat Badan <span class="form-unit">kg</span></label>
+          <div class="input-slider-wrap">
+            <input type="number" id="inputWeight" class="form-input" value="65" min="30" max="200" />
+            <input type="range" id="sliderWeight" class="slider" value="65" min="30" max="200" />
+          </div>
+        </div>
+        <button class="btn btn-primary full-width" id="calcBmiBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          Hitung Sekarang
+        </button>
+      </div>
+      <!-- Result Card -->
+      <div class="card bmi-result-card" id="bmiResultCard">
+        <div class="bmi-gauge-wrap">
+          <canvas id="bmiGauge" width="240" height="140"></canvas>
+          <div class="bmi-gauge-value">
+            <span id="bmiValue">--</span>
+            <small>BMI</small>
+          </div>
+        </div>
+        <div class="bmi-category" id="bmiCategory">
+          <div class="category-badge" id="categoryBadge">Masukkan data</div>
+        </div>
+        <div class="bmi-details" id="bmiDetails">
+          <div class="detail-row">
+            <span class="detail-label">Berat Ideal (Min)</span>
+            <span class="detail-value" id="idealMin">--</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Berat Ideal (Max)</span>
+            <span class="detail-value" id="idealMax">--</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Selisih Berat</span>
+            <span class="detail-value" id="weightDiff">--</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Kategori WHO</span>
+            <span class="detail-value" id="whoCategory">--</span>
+          </div>
+        </div>
+        <div class="bmi-scale">
+          <div class="scale-bar">
+            <div class="scale-segment scale-underweight" title="Kurus: < 18.5"></div>
+            <div class="scale-segment scale-normal" title="Normal: 18.5 – 24.9"></div>
+            <div class="scale-segment scale-overweight" title="Gemuk: 25 – 29.9"></div>
+            <div class="scale-segment scale-obese" title="Obesitas: ≥ 30"></div>
+            <div class="scale-marker" id="scaleMarker" style="left:0%"></div>
+          </div>
+          <div class="scale-labels">
+            <span>Kurus</span><span>Normal</span><span>Gemuk</span><span>Obesitas</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PROPORTION SECTION ========== -->
+  <section class="section section-dark" id="proportion">
+    <div class="section-header">
+      <div class="section-badge">Langkah 2</div>
+      <h2 class="section-title">Proporsi Tubuh <span class="gradient-text">Ideal</span></h2>
+      <p class="section-desc">Analisis proporsi tubuh berdasarkan pengukuran lingkar tubuh dan rasio ideal WHO.</p>
+    </div>
+    <div class="proportion-grid">
+      <div class="card proportion-input-card">
+        <div class="card-header">
+          <div class="card-icon icon-purple">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </div>
+          <h3>Pengukuran Lingkar</h3>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="inputChest">Lingkar Dada <span class="form-unit">cm</span></label>
+          <input type="number" id="inputChest" class="form-input" placeholder="cth: 90" min="50" max="200" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="inputWaist">Lingkar Pinggang <span class="form-unit">cm</span></label>
+          <input type="number" id="inputWaist" class="form-input" placeholder="cth: 75" min="40" max="200" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="inputHip">Lingkar Panggul <span class="form-unit">cm</span></label>
+          <input type="number" id="inputHip" class="form-input" placeholder="cth: 95" min="50" max="200" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="inputNeck">Lingkar Leher <span class="form-unit">cm</span></label>
+          <input type="number" id="inputNeck" class="form-input" placeholder="cth: 35" min="20" max="80" />
+        </div>
+        <button class="btn btn-primary full-width" id="calcProportionBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          Analisis Proporsi
+        </button>
+      </div>
+
+      <div class="proportion-results" id="proportionResults">
+        <div class="body-fat-card card">
+          <div class="card-header">
+            <div class="card-icon icon-green">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <h3>Persentase Lemak Tubuh</h3>
+          </div>
+          <div class="body-fat-display">
+            <div class="fat-circle">
+              <svg viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="12"/>
+                <circle cx="60" cy="60" r="50" fill="none" stroke="url(#fatGrad)" stroke-width="12" stroke-linecap="round"
+                  stroke-dasharray="314" stroke-dashoffset="314" id="fatCircle" transform="rotate(-90 60 60)"/>
+                <defs>
+                  <linearGradient id="fatGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#a78bfa"/>
+                    <stop offset="100%" stop-color="#60a5fa"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+              <div class="fat-value">
+                <span id="fatPercent">--%</span>
+                <small>Lemak</small>
+              </div>
+            </div>
+            <div class="fat-info">
+              <div class="fat-category" id="fatCategory">--</div>
+              <div class="fat-ranges">
+                <div class="fat-range">
+                  <span class="range-color" style="background:#60a5fa"></span>
+                  <span>Esensial: 2–5%</span>
+                </div>
+                <div class="fat-range">
+                  <span class="range-color" style="background:#34d399"></span>
+                  <span>Atlet: 6–13%</span>
+                </div>
+                <div class="fat-range">
+                  <span class="range-color" style="background:#fbbf24"></span>
+                  <span>Fit: 14–17%</span>
+                </div>
+                <div class="fat-range">
+                  <span class="range-color" style="background:#f87171"></span>
+                  <span>Berlebih: >25%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ratios-grid">
+          <div class="ratio-card card">
+            <div class="ratio-name">Rasio Pinggang–Pinggul</div>
+            <div class="ratio-value" id="whrValue">--</div>
+            <div class="ratio-bar-wrap">
+              <div class="ratio-bar"><div class="ratio-fill" id="whrFill" style="width:0%"></div></div>
+            </div>
+            <div class="ratio-status" id="whrStatus">Masukkan data</div>
+          </div>
+          <div class="ratio-card card">
+            <div class="ratio-name">Rasio Pinggang–Tinggi</div>
+            <div class="ratio-value" id="whtValue">--</div>
+            <div class="ratio-bar-wrap">
+              <div class="ratio-bar"><div class="ratio-fill" id="whtFill" style="width:0%"></div></div>
+            </div>
+            <div class="ratio-status" id="whtStatus">Masukkan data</div>
+          </div>
+          <div class="ratio-card card">
+            <div class="ratio-name">Rasio Dada–Pinggang</div>
+            <div class="ratio-value" id="cwrValue">--</div>
+            <div class="ratio-bar-wrap">
+              <div class="ratio-bar"><div class="ratio-fill" id="cwrFill" style="width:0%"></div></div>
+            </div>
+            <div class="ratio-status" id="cwrStatus">Masukkan data</div>
+          </div>
+          <div class="ratio-card card">
+            <div class="ratio-name">Skor Proporsi</div>
+            <div class="ratio-value gradient-text" id="propScore">--%</div>
+            <div class="ratio-bar-wrap">
+              <div class="ratio-bar"><div class="ratio-fill" id="propFill" style="width:0%"></div></div>
+            </div>
+            <div class="ratio-status" id="propStatus">Masukkan data</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== POSTURE SCORE SECTION ========== -->
+  <section class="section" id="postureScore">
+    <div class="section-header">
+      <div class="section-badge">Langkah 3</div>
+      <h2 class="section-title">Skor Postur <span class="gradient-text">Keseluruhan</span></h2>
+      <p class="section-desc">Ringkasan skor postur dan kondisi tubuh berdasarkan semua analisis yang telah dilakukan.</p>
+    </div>
+    <div class="score-display" id="overallScoreDisplay">
+      <div class="score-ring-wrap">
+        <svg class="score-ring" viewBox="0 0 200 200">
+          <circle cx="100" cy="100" r="84" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="16"/>
+          <circle cx="100" cy="100" r="84" fill="none" stroke="url(#scoreGrad)" stroke-width="16"
+            stroke-linecap="round" stroke-dasharray="528" stroke-dashoffset="528"
+            id="scoreCircle" transform="rotate(-90 100 100)"/>
+          <defs>
+            <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#a78bfa"/>
+              <stop offset="100%" stop-color="#60a5fa"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="score-center">
+          <div class="score-number" id="overallScore">0</div>
+          <div class="score-label-sm">/ 100</div>
+          <div class="score-grade" id="scoreGrade">--</div>
+        </div>
+      </div>
+      <div class="score-breakdown">
+        <h3>Breakdown Skor</h3>
+        <div class="breakdown-item">
+          <div class="breakdown-label">
+            <span class="breakdown-dot" style="background:#60a5fa"></span>
+            Indeks Massa Tubuh
+          </div>
+          <div class="breakdown-bar-wrap">
+            <div class="breakdown-bar"><div class="breakdown-fill blue" id="bmiFill" style="width:0%"></div></div>
+            <span class="breakdown-score" id="bmiScore">0</span>
+          </div>
+        </div>
+        <div class="breakdown-item">
+          <div class="breakdown-label">
+            <span class="breakdown-dot" style="background:#a78bfa"></span>
+            Proporsi Tubuh
+          </div>
+          <div class="breakdown-bar-wrap">
+            <div class="breakdown-bar"><div class="breakdown-fill purple" id="proportionFill" style="width:0%"></div></div>
+            <span class="breakdown-score" id="proportionScore">0</span>
+          </div>
+        </div>
+        <div class="breakdown-item">
+          <div class="breakdown-label">
+            <span class="breakdown-dot" style="background:#34d399"></span>
+            Persentase Lemak
+          </div>
+          <div class="breakdown-bar-wrap">
+            <div class="breakdown-bar"><div class="breakdown-fill green" id="fatFill" style="width:0%"></div></div>
+            <span class="breakdown-score" id="fatScoreVal">0</span>
+          </div>
+        </div>
+      </div>
+      <div class="score-recommendations" id="scoreRecommendations">
+        <h3>Rekomendasi</h3>
+        <div class="rec-list" id="recList">
+          <div class="rec-item">
+            <span class="rec-icon">💡</span>
+            <p>Selesaikan semua langkah analisis untuk mendapatkan rekomendasi personal.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CAMERA SECTION ========== -->
+  <section class="section section-dark" id="camera">
+    <div class="section-header">
+      <div class="section-badge">Bonus</div>
+      <h2 class="section-title">Analisis Postur <span class="gradient-text">Real-time</span></h2>
+      <p class="section-desc">Gunakan kamera untuk mendeteksi posisi bahu, tulang belakang, dan pinggul secara real-time menggunakan AI.</p>
+    </div>
+    <div class="camera-container">
+      <div class="camera-preview-wrap">
+        <div class="camera-frame" id="cameraFrame">
+          <video id="cameraVideo" autoplay muted playsinline></video>
+          <canvas id="cameraCanvas"></canvas>
+          <div class="camera-overlay" id="cameraOverlay">
+            <div class="camera-placeholder">
+              <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.5"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+              <p>Klik "Mulai Kamera" untuk mengaktifkan analisis postur real-time</p>
+            </div>
+          </div>
+          <div class="camera-badges" id="cameraBadges" style="display:none">
+            <div class="cam-badge" id="badgeShoulder">Bahu: --</div>
+            <div class="cam-badge" id="badgeSpine">Tulang Belakang: --</div>
+            <div class="cam-badge" id="badgeHip">Pinggul: --</div>
+          </div>
+        </div>
+        <div class="camera-controls">
+          <button class="btn btn-primary" id="startCameraBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+            Mulai Kamera
+          </button>
+          <button class="btn btn-ghost" id="stopCameraBtn" style="display:none">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="6" width="12" height="12"/></svg>
+            Hentikan
+          </button>
+          <button class="btn btn-ghost" id="snapBtn" style="display:none">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
+            Snapshot
+          </button>
+        </div>
+      </div>
+      <div class="posture-live-panel">
+        <div class="card live-card">
+          <div class="card-header">
+            <div class="card-icon icon-green">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <h3>Status Postur Live</h3>
+          </div>
+          <div class="live-indicators">
+            <div class="indicator-item" id="indShoulder">
+              <div class="ind-header">
+                <span class="ind-icon">⚖️</span>
+                <span class="ind-label">Keseimbangan Bahu</span>
+              </div>
+              <div class="ind-status ind-neutral" id="indShoulderStatus">Menunggu kamera...</div>
+              <div class="ind-bar"><div class="ind-fill" id="indShoulderFill" style="width:0%"></div></div>
+            </div>
+            <div class="indicator-item" id="indSpine">
+              <div class="ind-header">
+                <span class="ind-icon">🏛️</span>
+                <span class="ind-label">Tegakan Tulang Belakang</span>
+              </div>
+              <div class="ind-status ind-neutral" id="indSpineStatus">Menunggu kamera...</div>
+              <div class="ind-bar"><div class="ind-fill" id="indSpineFill" style="width:0%"></div></div>
+            </div>
+            <div class="indicator-item" id="indHip">
+              <div class="ind-header">
+                <span class="ind-icon">🦴</span>
+                <span class="ind-label">Keseimbangan Pinggul</span>
+              </div>
+              <div class="ind-status ind-neutral" id="indHipStatus">Menunggu kamera...</div>
+              <div class="ind-bar"><div class="ind-fill" id="indHipFill" style="width:0%"></div></div>
+            </div>
+          </div>
+          <div class="posture-alert" id="postureAlert">
+            <span class="alert-icon">ℹ️</span>
+            <p id="postureAlertText">Aktifkan kamera untuk memulai analisis postur real-time.</p>
+          </div>
+        </div>
+        <div class="card guide-card">
+          <div class="card-header">
+            <div class="card-icon icon-yellow">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            </div>
+            <h3>Panduan Posisi</h3>
+          </div>
+          <ul class="guide-list">
+            <li>📏 Berdiri tegak menghadap kamera</li>
+            <li>🖥️ Pastikan seluruh tubuh terlihat</li>
+            <li>💡 Gunakan cahaya yang cukup</li>
+            <li>👕 Kenakan pakaian yang tidak terlalu longgar</li>
+            <li>🧍 Jaga jarak 1.5–2 meter dari kamera</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TIPS SECTION ========== -->
+  <section class="section" id="tips">
+    <div class="section-header">
+      <div class="section-badge">Tips & Edukasi</div>
+      <h2 class="section-title">Cara Menjaga <span class="gradient-text">Postur Ideal</span></h2>
+      <p class="section-desc">Panduan praktis untuk memperbaiki dan mempertahankan postur tubuh yang sehat setiap hari.</p>
+    </div>
+    <div class="tips-grid">
+      <div class="tip-card card">
+        <div class="tip-emoji">🪑</div>
+        <h3>Duduk yang Benar</h3>
+        <p>Punggung lurus, kaki menapak lantai, layar sejajar mata. Hindari membungkuk ke depan lebih dari 20 menit tanpa istirahat.</p>
+        <div class="tip-tag">Kerja / Belajar</div>
+      </div>
+      <div class="tip-card card">
+        <div class="tip-emoji">🚶</div>
+        <h3>Cara Berdiri Ideal</h3>
+        <p>Bahu rileks ke belakang, dagu sejajar lantai, beban merata di kedua kaki. Hindari berdiri condong ke satu sisi.</p>
+        <div class="tip-tag">Aktivitas Harian</div>
+      </div>
+      <div class="tip-card card">
+        <div class="tip-emoji">😴</div>
+        <h3>Posisi Tidur Sehat</h3>
+        <p>Tidur miring dengan bantal di antara lutut, atau telentang dengan bantal kecil di bawah lutut menjaga tulang belakang netral.</p>
+        <div class="tip-tag">Istirahat</div>
+      </div>
+      <div class="tip-card card">
+        <div class="tip-emoji">💪</div>
+        <h3>Latihan Penguatan Core</h3>
+        <p>Plank, bird-dog, dan dead bug memperkuat otot inti yang menopang tulang belakang. Lakukan 3x seminggu selama 15 menit.</p>
+        <div class="tip-tag">Olahraga</div>
+      </div>
+      <div class="tip-card card">
+        <div class="tip-emoji">📱</div>
+        <h3>Hindari Text Neck</h3>
+        <p>Angkat ponsel sejajar mata. Setiap sudut 15° kepala menunduk menambah beban 12 kg pada leher. Istirahat tiap 20 menit.</p>
+        <div class="tip-tag">Teknologi</div>
+      </div>
+      <div class="tip-card card">
+        <div class="tip-emoji">🧘</div>
+        <h3>Peregangan Rutin</h3>
+        <p>Regangkan otot dada, leher, dan punggung bawah setiap pagi. Cat-cow pose dan child's pose sangat efektif mengurangi ketegangan.</p>
+        <div class="tip-tag">Fleksibilitas</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="nav-brand">
+        <div class="nav-logo">
+          <svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="8" r="5" fill="url(#lg3)"/><path d="M18 15c-5 0-9 3-9 7v2h18v-2c0-4-4-7-9-7z" fill="url(#lg3)"/><path d="M18 24v8M14 28l4 4 4-4" stroke="url(#lg4)" stroke-width="2" stroke-linecap="round"/><defs><linearGradient id="lg3" x1="9" y1="3" x2="27" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#60a5fa"/></linearGradient><linearGradient id="lg4" x1="14" y1="24" x2="22" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#60a5fa"/></linearGradient></defs></svg>
+        </div>
+        <span class="nav-title">PostureFit</span>
+      </div>
+      <p class="footer-desc">Analisis postur tubuh berbasis AI untuk hidup yang lebih sehat.</p>
+      <p class="footer-note">⚠️ Aplikasi ini hanya untuk referensi. Konsultasikan kondisi medis dengan dokter atau ahli fisioterapi.</p>
+    </div>
+  </footer>
+
+  <script src="posture.js"></script>
+</body>
+</html>
